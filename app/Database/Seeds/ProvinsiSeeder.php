@@ -9,9 +9,9 @@ class ProvinsiSeeder extends Seeder
     public function run()
     {
         $data = [
+            ['nama_provinsi' => 'Sumatera Utara'],
             ['nama_provinsi' => 'Jawa Barat'],
             ['nama_provinsi' => 'Jawa Tengah'],
-            ['nama_provinsi' => 'Jawa Timur'],
         ];
 
         // Insert batch
