@@ -31,7 +31,7 @@ class AuthController extends Controller
 
             // Buat session internal untuk browser
             session()->set('jwt_token', $getToken);
-            session()->set('username', $decoded->username ?? 'admin');
+            session()->set('username', $decoded->username ?? 'user');
 
             return redirect()->to('/sensus');
         }
@@ -45,10 +45,10 @@ class AuthController extends Controller
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
 
-        if ($username === 'admin' && $password === '12345') {
+        if ($username === 'user' && $password === '12345') {
             $payload = [
                 'username' => $username,
-                'role' => 'admin'
+                'role' => 'user'
             ];
 
             $token = $this->jwt->generateToken($payload);
@@ -80,10 +80,10 @@ class AuthController extends Controller
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
 
-        if ($username === 'admin' && $password === '12345') {
+        if ($username === 'user' && $password === '12345') {
             $payload = [
                 'username' => $username,
-                'role' => 'admin'
+                'role' => 'user'
             ];
 
             $token = $this->jwt->generateToken($payload);
